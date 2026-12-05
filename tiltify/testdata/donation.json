@@ -2,7 +2,7 @@
     "data": {
         "amount": {
             "currency": "USD",
-            "value": "79.36"
+            "value": "15"
         },
         "campaign_id": "eb19bec2-ef42-4455-9c61-60925d553f3e",
         "cause_id": "6e298b78-4082-4800-b2f9-7c00dd058134",
@@ -12,7 +12,7 @@
         "donor_name": "Lopunny",
         "email": null,
         "fundraising_event_id": "d469b7dd-50c3-4224-b047-64d0a2884b7d",
-        "id": "51f8bbff-ab7d-42be-a219-827be6311718",
+        "id": "51f8bbff-ab7d-42be-a219-827be631171",
         "legacy_id": 0,
         "payment_status": "u",
         "poll_id": null,

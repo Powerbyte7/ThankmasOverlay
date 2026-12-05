@@ -23,6 +23,10 @@ pub struct Client {
 async fn main() {
     println!("Let's make some charity money! :)");
 
+    rustls::crypto::ring::default_provider()
+        .install_default()
+        .expect("failed to install rustls crypto provider");
+
     let clients: Clients = Arc::new(RwLock::new(HashMap::new()));
 
     let static_assets = warp::path("overlay")
