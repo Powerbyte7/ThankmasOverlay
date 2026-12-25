@@ -152,8 +152,8 @@
         let goalDisplay = 0;
 
         function updateInfo(campaign) {
-            raisedCurrent = Math.floor(campaign.amount_raised.value);
-            goalCurrent = Math.floor(campaign.goal.value);
+            raisedCurrent = Math.round(campaign.amount_raised.value);
+            goalCurrent = Math.round(campaign.goal.value);
             setBarWidth(clamp(raisedCurrent / goalCurrent * 100, 0, 100));
         }
 
@@ -198,9 +198,9 @@
 
         async function updateCount() {
             while (true) {
-                raisedDisplay = Math.floor(lerp(raisedDisplay, raisedCurrent, 0.12));
-                goalDisplay = Math.floor(lerp(goalDisplay, goalCurrent, 0.12));
-                const text = `$${raisedDisplay} / $${goalDisplay}`;
+                raisedDisplay = lerp(raisedDisplay, raisedCurrent, 0.16);
+                goalDisplay = lerp(goalDisplay, goalCurrent, 0.16);
+                const text = `$${Math.round(raisedDisplay)} / $${Math.round(goalDisplay)}`;
                 barText.innerText = text;
                 await new Promise(r => setTimeout(r, 30));
             }
