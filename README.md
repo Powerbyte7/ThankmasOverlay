@@ -23,7 +23,14 @@ cargo run
 For deployments I've set up a barbones Dockerfile. The resulting image is really small because it uses `FROM scratch`. 
 
 ```bash
-docker build .
+docker build -t thankmasoverlay:scratch -f Dockerfile .
+docker run -d --restart unless-stopped -p 8080:8080 --name thankmasoverlay thankmasoverlay:scratch
+```
+
+To make it accessible over the internet you can use a cloudflare tunnel
+
+```bash
+docker -d run --link thankmasoverlay cloudflare/cloudflared:latest tunnel --no-autoupdate --url http://thankmasoverlay:8080
 ```
 
 ## Testing the API
